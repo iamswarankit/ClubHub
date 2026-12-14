@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubHub | Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="toast-container"></div>
+  <header class="site-header">
+    <div class="container nav-container">
+      <nav class="navbar">
+        <a class="brand" href="/">ClubHub</a>
+        <span class="college-name">IIIT Raichur</span>
+        <div class="nav-links">
+          <a href="/register">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding: 3rem 0;">
+    <div class="grid-2">
+      <div class="card form-card">
+        <h2 class="section-title">Login to ClubHub</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="collegeId@iiitr.ac.in" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+      </div>
+      <div class="card form-card">
+        <h2 class="section-title">New to ClubHub?</h2>
+        <p>Create an account to join clubs, register for events, and stay updated on campus activities.</p>
+        <a class="btn btn-secondary" href="/register">Create account</a>
+      </div>
+    </div>
+  </main>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

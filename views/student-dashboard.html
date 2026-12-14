@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubHub | Student Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="toast-container"></div>
+  <div class="container" style="padding: 1.5rem 0;">
+    <header class="navbar">
+      <a class="brand" href="/">ClubHub</a>
+      <span class="college-name">IIIT Raichur</span>
+      <div class="nav-links">
+        <button id="logout-button" class="btn btn-secondary logout-btn">Logout</button>
+      </div>
+    </header>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>Student Dashboard</h2>
+        <p id="role-name">Student Member</p>
+        <nav>
+          <a href="#clubs">Clubs</a>
+          <a href="#propose-club">Propose Club</a>
+          <a href="#my-clubs">My Clubs</a>
+          <a href="#events">Events</a>
+          <a href="#my-events">My Events</a>
+          <a href="#propose-event">Propose Event</a>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <section id="overview" class="card">
+          <h2 id="page-title" class="section-title">Welcome</h2>
+          <p>Join clubs, register for events, and keep track of your campus participation.</p>
+        </section>
+
+        <section id="clubs" class="card">
+          <h3 class="section-title">Available Clubs</h3>
+          <div id="clubs-list" class="card-grid"></div>
+        </section>
+
+        <section id="club-members" class="card">
+          <h3 class="section-title">Club Members</h3>
+          <p id="club-members-title">Select a club to view members.</p>
+          <div class="table-wrapper" id="club-members-section">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="club-members-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="propose-club" class="card">
+          <h3 class="section-title">Propose a New Club</h3>
+          <form id="propose-club-form">
+            <div class="form-group">
+              <label for="club-name">Club Name</label>
+              <input type="text" id="club-name" name="name" placeholder="Enter club name" required />
+            </div>
+            <div class="form-group">
+              <label for="club-description">Club Description</label>
+              <textarea id="club-description" name="description" placeholder="Describe the club's purpose" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Submit Proposal</button>
+          </form>
+        </section>
+
+        <section id="my-clubs" class="card">
+          <h3 class="section-title">My Clubs</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Members</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="my-clubs-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="coordinator-panel" class="card" style="display: none;">
+          <h3 class="section-title">Coordinator Panel</h3>
+          <div class="table-wrapper">
+            <h4>Pending Member Requests</h4>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Club</th>
+                  <th>Student Name</th>
+                  <th>Student Email</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="coordinator-requests-list"></tbody>
+            </table>
+          </div>
+          <div class="table-wrapper" style="margin-top: 1rem;">
+            <h4>Club Members</h4>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Club</th>
+                  <th>Member</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coordinator-members-list"></tbody>
+            </table>
+          </div>
+          <div class="card form-card" style="margin-top: 1rem;">
+            <h4>Upload Club Certificate</h4>
+            <form id="club-certificate-form">
+              <div class="form-group">
+                <label for="club-certificate-club">Club</label>
+                <select id="club-certificate-club" name="club-id" required>
+                  <option value="">Select club</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="certificate-member-email">Member Email</label>
+                <input type="email" id="certificate-member-email" name="member-email" placeholder="student@iiitr.ac.in" required />
+              </div>
+              <div class="form-group">
+                <label for="certificate-role">Role</label>
+                <select id="certificate-role" name="role" required>
+                  <option value="member">Member</option>
+                  <option value="core member">Core Member</option>
+                  <option value="pr member">PR Member</option>
+                  <option value="event manager">Event Manager</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="club-certificate-file">Certificate PDF</label>
+                <input type="file" id="club-certificate-file" name="certificate" accept="application/pdf" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Upload Certificate</button>
+            </form>
+          </div>
+          <div class="card form-card" style="margin-top: 1rem;">
+            <h4>Propose Event for Your Club</h4>
+            <form id="coordinator-event-form">
+              <div class="form-group">
+                <label for="event-club-select">Select Club</label>
+                <select id="event-club-select" name="club-id" required>
+                  <option value="">Select club</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="event-title">Event Title</label>
+                <input type="text" id="event-title" name="title" placeholder="Enter event title" required />
+              </div>
+              <div class="form-group">
+                <label for="event-description">Event Description</label>
+                <textarea id="event-description" name="description" placeholder="Describe the event" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="event-place">Event Location</label>
+                <input type="text" id="event-place" name="place" placeholder="Event location" required />
+              </div>
+              <div class="form-group">
+                <label for="event-date">Event Date</label>
+                <input type="date" id="event-date" name="date" required />
+              </div>
+              <div class="form-group">
+                <label for="event-time">Event Time</label>
+                <input type="time" id="event-time" name="time" required />
+              </div>
+              <div class="form-group">
+                <label for="event-budget">Budget</label>
+                <input type="text" id="event-budget" name="budget" placeholder="Estimated budget" required />
+              </div>
+              <div class="form-group">
+                <label for="event-requirements">Additional Requirements</label>
+                <textarea id="event-requirements" name="requirements" placeholder="Describe any additional requirements for this event"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Propose Event</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="upload-panel" class="card" style="display: block;">
+          <h3 class="section-title">Coordinator Uploads</h3>
+          <div class="card form-card" style="margin-bottom: 1rem;">
+            <h4>Upload Event Photo</h4>
+            <form id="event-photo-form">
+              <div class="form-group">
+                <label for="event-photo-id">Event</label>
+                <select id="event-photo-id" name="event-id" required>
+                  <option value="">Select event</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="event-photo-file">Photo</label>
+                <input type="file" id="event-photo-file" name="photo" accept="image/*" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Upload Photo</button>
+            </form>
+          </div>
+          <div class="card form-card">
+            <h4>Upload Event Participation Certificate</h4>
+            <form id="event-certificate-form">
+              <div class="form-group">
+                <label for="event-certificate-id">Event</label>
+                <select id="event-certificate-id" name="event-id" required>
+                  <option value="">Select event</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="event-certificate-participant-email">Participant Email</label>
+                <input type="email" id="event-certificate-participant-email" name="participant-email" placeholder="student@iiitr.ac.in" required />
+              </div>
+              <div class="form-group">
+                <label for="event-certificate-file">Certificate PDF</label>
+                <input type="file" id="event-certificate-file" name="certificate" accept="application/pdf" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Upload Certificate</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="events" class="card">
+          <h3 class="section-title">Upcoming Events</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Date</th>
+                  <th>Registered</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="events-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="my-events" class="card">
+          <h3 class="section-title">My Events</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="my-events-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="event-media" class="card">
+          <h3 class="section-title">Public Event Photos</h3>
+          <form id="event-photo-selector" class="form-card">
+            <div class="form-group">
+              <label for="event-photo-view-id">Choose an event</label>
+              <select id="event-photo-view-id" name="event-id">
+                <option value="">Select event</option>
+              </select>
+            </div>
+          </form>
+          <div id="event-photo-title" class="section-subtitle">Select an event to view photos.</div>
+          <div id="event-photo-gallery" class="photo-gallery"></div>
+        </section>
+
+        <section id="feedback" class="card">
+          <h3 class="section-title">Event Feedback</h3>
+          <form id="feedback-form" class="form-card">
+            <div class="form-group">
+              <label for="feedback-event-id">Select registered event</label>
+              <select id="feedback-event-id" name="event-id">
+                <option value="">Select registered event</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="feedback-rating">Rating</label>
+              <select id="feedback-rating" name="rating" required>
+                <option value="">Rate the event</option>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="feedback-text">Your Feedback</label>
+              <textarea id="feedback-text" name="feedback" rows="4" placeholder="Share your experience" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Submit Feedback</button>
+          </form>
+          <div id="event-feedback-list" class="feedback-list"></div>
+        </section>
+
+        <section id="event-checklist-panel" class="card" style="display:none;">
+          <h3 class="section-title">Event Checklist</h3>
+          <div class="form-card">
+            <div class="form-group">
+              <label for="event-checklist-id">Select your event</label>
+              <select id="event-checklist-id" name="event-id">
+                <option value="">Select event</option>
+              </select>
+            </div>
+            <button id="initialize-checklist" class="btn btn-secondary" type="button">Initialize Checklist</button>
+          </div>
+          <div id="event-checklist-title" class="section-subtitle">No checklist loaded.</div>
+          <div id="event-checklist-items" class="checklist-items"></div>
+        </section>
+
+        <section id="propose-event" class="card" style="display: none;">
+          <h3 class="section-title">Propose Event</h3>
+          <form id="coordinator-event-form" class="form-card">
+            <div class="form-group">
+              <label for="event-club-select">Club</label>
+              <select id="event-club-select" name="club-id" required>
+                <option value="">Select a club</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="event-title">Event Title</label>
+              <input type="text" id="event-title" name="title" placeholder="Enter event title" required />
+            </div>
+            <div class="form-group">
+              <label for="event-description">Description</label>
+              <textarea id="event-description" name="description" placeholder="Event description" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="event-place">Place</label>
+              <input type="text" id="event-place" name="place" placeholder="Event location" required />
+            </div>
+            <div class="form-group">
+              <label for="event-date">Date</label>
+              <input type="date" id="event-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="event-time">Time</label>
+              <input type="time" id="event-time" name="time" required />
+            </div>
+            <div class="form-group">
+              <label for="event-budget">Budget</label>
+              <input type="number" id="event-budget" name="budget" placeholder="Event budget" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="event-requirements">Requirements</label>
+              <textarea id="event-requirements" name="requirements" placeholder="Additional event requirements" rows="3"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Submit Event Proposal</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
